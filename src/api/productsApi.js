@@ -1,0 +1,28 @@
+import axios from 'axios'
+
+const api = axios.create({
+  baseURL: 'https://fakestoreapi.com',
+  timeout: 10000,
+})
+
+export const fetchAllProducts = async () => {
+  const { data } = await api.get('/products')
+  return data
+}
+
+export const fetchProductById = async (id) => {
+  const { data } = await api.get(`/products/${id}`)
+  return data
+}
+
+export const fetchProductsByCategory = async (category) => {
+  const { data } = await api.get(`/products/category/${category}`)
+  return data
+}
+
+export const fetchCategories = async () => {
+  const { data } = await api.get('/products/categories')
+  return data
+}
+
+export default api
